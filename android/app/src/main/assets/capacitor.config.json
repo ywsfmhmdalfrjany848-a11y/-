@@ -1,0 +1,38 @@
+{
+	"appId": "com.yalasally.app",
+	"appName": "Yalla Sally",
+	"webDir": "dist",
+	"bundledWebRuntime": false,
+	"server": {
+		"androidScheme": "https",
+		"allowNavigation": [
+			"yalasally.app",
+			"*.yalasally.app",
+			"*.firebaseapp.com",
+			"*.googleapis.com",
+			"accounts.google.com",
+			"*.youtube.com",
+			"*.youtube-nocookie.com",
+			"*.ytimg.com"
+		]
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 1600,
+			"launchAutoHide": true,
+			"backgroundColor": "#1d263b",
+			"androidSplashResourceName": "splash",
+			"androidScaleType": "CENTER_CROP",
+			"showSpinner": false
+		},
+		"StatusBar": {
+			"style": "DARK",
+			"backgroundColor": "#1d263b"
+		},
+		"LocalNotifications": {
+			"smallIcon": "ic_stat_yalla_salli",
+			"iconColor": "#f59e0b",
+			"sound": "adhan_makkah.mp3"
+		}
+	}
+}

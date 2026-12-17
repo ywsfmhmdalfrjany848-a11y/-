@@ -1,0 +1,6 @@
+{
+  "name": "يلا صلي - صلاتك نور حياتك",
+  "description": "تطبيق يلا صلي: رفيقك اليومي للقرآن والذكر ومواقيت الصلاة والأذان والقبلة والسبحة الإلكترونية والسيرة النبوية.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

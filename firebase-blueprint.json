@@ -1,0 +1,356 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized application administrator granted Noor publishing and moderation privileges.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "NoorVideo": {
+      "title": "NoorVideo",
+      "description": "Short Islamic vertical video published exclusively by the authorized app admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "videoUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "storageFile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[a-zA-Z0-9._-]+$"
+        },
+        "coverFile": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "orderIndex": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "hidden"]
+        },
+        "likesCount": {
+          "type": "integer"
+        },
+        "commentsCount": {
+          "type": "integer"
+        },
+        "viewsCount": {
+          "type": "integer"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "lastCommentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "videoUrl",
+        "coverUrl",
+        "storageFile",
+        "coverFile",
+        "orderIndex",
+        "status",
+        "likesCount",
+        "commentsCount",
+        "viewsCount",
+        "durationSeconds",
+        "lastCommentId",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NoorLike": {
+      "title": "NoorLike",
+      "description": "Unique per-user like record keyed by userId to prevent duplicate likes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "videoId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "videoId", "createdAt"]
+    },
+    "NoorComment": {
+      "title": "NoorComment",
+      "description": "Moderated user comment on a published Noor video.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "videoId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "videoId", "authorUid", "authorName", "text", "createdAt"]
+    },
+    "SavedNoorVideo": {
+      "title": "SavedNoorVideo",
+      "description": "User's private saved Noor video reference for the Mahfuzati page.",
+      "type": "object",
+      "properties": {
+        "videoId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "videoUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "storageFile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "videoId",
+        "userId",
+        "title",
+        "description",
+        "coverUrl",
+        "videoUrl",
+        "storageFile",
+        "savedAt"
+      ]
+    },
+    "NoorDynamicLink": {
+      "title": "NoorDynamicLink",
+      "description": "Shareable Deep Link / App Link metadata for a Noor video (yalasally.app/noor/{videoId}).",
+      "type": "object",
+      "properties": {
+        "videoId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sheikhName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "channelTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "deepLinkUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "videoId",
+        "title",
+        "sheikhName",
+        "channelTitle",
+        "thumbnailUrl",
+        "deepLinkUrl",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserJannahState": {
+      "title": "UserJannahState",
+      "description": "Private user Jannah Hasanat and friend referral count backup.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "inviteCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hasanat": {
+          "type": "integer"
+        },
+        "friendInvitesCount": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "inviteCode",
+        "hasanat",
+        "friendInvitesCount",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry readable/writable only by verified admins."
+    },
+    "/noorVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/NoorVideo" },
+      "description": "Noor short Islamic videos managed by admin; only published videos are readable publicly."
+    },
+    "/noorVideos/{videoId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/NoorLike" },
+      "description": "Per-user like subcollection guaranteeing one like per user."
+    },
+    "/noorVideos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/NoorComment" },
+      "description": "Comments subcollection on Noor videos with link rejection and owner/admin deletion."
+    },
+    "/users/{userId}/savedNoorVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/SavedNoorVideo" },
+      "description": "Private user bookmarks for the Mahfuzati screen."
+    },
+    "/noorDynamicLinks/{videoId}": {
+      "schema": { "$ref": "#/entities/NoorDynamicLink" },
+      "description": "Publicly resolvable dynamic deep-link metadata for shared Noor videos."
+    },
+    "/users/{userId}/jannahState/{stateId}": {
+      "schema": { "$ref": "#/entities/UserJannahState" },
+      "description": "Private user Jannah Hasanat and friend referral count state."
+    }
+  }
+}

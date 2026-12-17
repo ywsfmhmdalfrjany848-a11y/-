@@ -1,0 +1,9 @@
+{
+  "likesByVideo": {
+    "test_vid_1": {}
+  },
+  "commentsByVideo": {
+    "test_vid_1": []
+  },
+  "savedByUser": {}
+}
